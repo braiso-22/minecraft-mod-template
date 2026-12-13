@@ -56,9 +56,6 @@ else
     revision=$(git -C "$tmp" rev-parse --short HEAD)
 fi
 
-branch="plantilla/$(date +%Y-%m-%d)-$revision"
-git switch --quiet -c "$branch"
-
 # Stonecutter rewrites this line when switching versions: keep this mod's
 active=$(grep '^stonecutter active ' stonecutter.gradle.kts || true)
 
@@ -89,13 +86,14 @@ awk -v begin="$begin" -v end="$end" -v block="$tmp/CLAUDE.md" '
 ' CLAUDE.md > "$tmp/CLAUDE.md.new"
 mv "$tmp/CLAUDE.md.new" CLAUDE.md
 
-git add -A
-if git diff --cached --quiet; then
-    git switch --quiet -
-    git branch --quiet -D "$branch"
+if [ -z "$(git status --porcelain)" ]; then
     echo "Already up to date with the template ($revision)"
     exit 0
 fi
+branch="plantilla/$(date +%Y-%m-%d)-$revision"
+git switch --quiet -c "$branch" ||
+    { echo "Branch $branch already exists: the changes are left uncommitted here" >&2; exit 1; }
+git add -A
 git commit --quiet -m "Sync with the template ($revision)"
 git --no-pager show --stat --format='%s' HEAD
 echo
