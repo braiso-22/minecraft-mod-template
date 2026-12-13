@@ -20,8 +20,8 @@ if missing).
 
 | Minecraft | Fabric | NeoForge |
 |---|---|---|
-| 26.1 | not tested yet | not tested yet |
-| 26.2 | not tested yet | not tested yet |
+| 26.1 | yes | yes |
+| 26.2 | yes | yes |
 | 26.3 | yes | yes |
 | 26.4 | yes | yes |
 

@@ -36,7 +36,8 @@ viene de la plantilla (`scripts/sync-template.sh`): se cambia allí.
 
 ## Abierto
 
-- Comprobar Fabric y NeoForge 26.1 y 26.2 en la plantilla: el 2026-12-13 no se pudo descargar de
-  `maven.fabricmc.net` (la red devolvía un certificado autofirmado).
+- Probar en un servidor NeoForge 26.1 y 26.2 que el mod carga (Kotlin for Forge `6.5.0`). La CI
+  ya los compila y pasa los game tests de Fabric en las cuatro 26.x (2026-12-13); en local no se
+  pudo descargar de `maven.fabricmc.net` (la red devolvía un certificado autofirmado).
 - Subir Fabric API a `0.169.4` (26.3 y 26.4) y NeoForge 26.4 a `26.4.0.25-beta` cuando se puedan
   probar.
