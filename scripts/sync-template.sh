@@ -61,7 +61,7 @@ active=$(grep '^stonecutter active ' stonecutter.gradle.kts || true)
 
 for file in "${shared[@]}"; do
     mkdir -p "$(dirname "$file")"
-    cp "$tmp/$file" "$file"
+    cp -p "$tmp/$file" "$file" # -p: keeps the template's mode (gradlew must stay executable)
 done
 [ -z "$active" ] || sed -i.bak "s/^stonecutter active .*/$active/" stonecutter.gradle.kts && rm -f stonecutter.gradle.kts.bak
 

@@ -25,6 +25,10 @@ viene de la plantilla (`scripts/sync-template.sh`): se cambia allí.
   sus parches; `mod.mc_build` elige el parche contra el que se compila.
 - 2026-12-13: **datagen** (cuando un mod lo use) solo con Fabric, una vez por versión de Minecraft,
   guardando lo generado en git; NeoForge usa lo de su misma versión.
+- 2026-12-14: lo generado va en **`src/generated/<drop>/`** (p. ej. `src/generated/26.3/`), que los dos
+  loaders de ese drop usan como recursos. El build activa el datagen de Fabric si `fabric.mod.json`
+  tiene un entrypoint `fabric-datagen`: `./gradlew :<versión>-fabric:runDatagen`. La caché
+  (`.cache/`) no se guarda.
 - 2026-12-13: **dominio separado**, en los mods con reglas propias: paquete `<paquete>.domain` sin
   imports de Minecraft, Mojang ni loaders y sin comentarios de Stonecutter, con tests JUnit
   normales. Lo comprueba `DomainRuleTest`, que lee el código compartido (`src/main`). En Vanilla
@@ -34,10 +38,10 @@ viene de la plantilla (`scripts/sync-template.sh`): se cambia allí.
 - 2026-12-13: **publicación** en Modrinth desde GitHub Actions al subir `mod.version` en `main`,
   solo si `publish.modrinth_id` tiene valor.
 
+- 2026-12-14: probado en local con Fabric API `0.169.4` (26.3 y 26.4) y NeoForge `26.4.0.25-beta`:
+  build y game tests en las cuatro 26.x, y el mod carga en servidores NeoForge 26.1, 26.2, 26.3 y
+  26.4.
+
 ## Abierto
 
-- Probar en un servidor NeoForge 26.1 y 26.2 que el mod carga (Kotlin for Forge `6.5.0`). La CI
-  ya los compila y pasa los game tests de Fabric en las cuatro 26.x (2026-12-13); en local no se
-  pudo descargar de `maven.fabricmc.net` (la red devolvía un certificado autofirmado).
-- Subir Fabric API a `0.169.4` (26.3 y 26.4) y NeoForge 26.4 a `26.4.0.25-beta` cuando se puedan
-  probar.
+- Nada de momento.

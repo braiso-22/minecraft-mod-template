@@ -42,6 +42,14 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
+// Generated resources (data generation), one folder per Minecraft drop, shared by both loaders.
+// `./gradlew :<version>-fabric:runDatagen` writes it when fabric.mod.json has a `fabric-datagen`
+// entrypoint; commit the result. Run it as a command of its own: in the same command as `build`
+// Gradle refuses the overlap (the datagen needs the compiled mod, whose resources include its output).
+val generatedResources = rootProject.file("src/generated/${sc.current.project.substringBefore('-')}")
+val hasDatagen = rootProject.file("src/main/resources/fabric.mod.json").readText().contains("\"fabric-datagen\"")
+sourceSets.main { resources.srcDir(generatedResources) }
+
 loom {
     fabricModJsonPath = rootProject.file("src/main/resources/fabric.mod.json")
     accessWidenerPath = rootProject.file("src/main/resources/${sc.properties["mod.id"]}.ct")
@@ -63,6 +71,12 @@ loom {
 // - client game tests in a real client with keyboard and mouse: `:26.3-fabric:runClientGameTest`.
 //   They open a game window, so `build` does not run them.
 fabricApi {
+    if (hasDatagen) configureDataGeneration {
+        client = true
+        outputDirectory = generatedResources
+        addToResources = false // already a resource folder, above
+    }
+
     configureTests {
         createSourceSet = true
         modId = "${sc.properties["mod.id"]}_gametest"
@@ -120,7 +134,7 @@ tasks {
         val mixinJava = "JAVA_${requiredJava.majorVersion}"
         filesMatching("*.mixins.json") { expand("java" to mixinJava) }
 
-        exclude("META-INF/neoforge.mods.toml")
+        exclude("META-INF/neoforge.mods.toml", ".cache/**")
     }
 
     // Ships the license inside the mod jar
