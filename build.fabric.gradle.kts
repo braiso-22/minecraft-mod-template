@@ -44,7 +44,8 @@ dependencies {
 
 // Generated resources (data generation), one folder per Minecraft drop, shared by both loaders.
 // `./gradlew :<version>-fabric:runDatagen` writes it when fabric.mod.json has a `fabric-datagen`
-// entrypoint; commit the result.
+// entrypoint; commit the result. Run it as a command of its own: in the same command as `build`
+// Gradle refuses the overlap (the datagen needs the compiled mod, whose resources include its output).
 val generatedResources = rootProject.file("src/generated/${sc.current.project.substringBefore('-')}")
 val hasDatagen = rootProject.file("src/main/resources/fabric.mod.json").readText().contains("\"fabric-datagen\"")
 sourceSets.main { resources.srcDir(generatedResources) }

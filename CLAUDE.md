@@ -45,7 +45,8 @@ Minecraft mod (Fabric + NeoForge) in Kotlin, made from the template
   `DomainRuleTest` enforces it.
 - Data generation, when the mod has it: Fabric only, once per drop, into `src/generated/<drop>/`
   (shared by both loaders); commit the result. Enabled by a `fabric-datagen` entrypoint in
-  `fabric.mod.json`; run `./gradlew :<version>-fabric:runDatagen` after changing a provider.
+  `fabric.mod.json`; run `./gradlew :<version>-fabric:runDatagen` after changing a provider, as a
+  command of its own (not together with `build`).
 - Mod code in Kotlin; `@Mixin` classes in Java (`<mod.package>.mixin`), only forwarding to Kotlin.
 - Check a change with `./gradlew build`. On Fabric it also runs:
   - unit tests in `src/test` (fabric-loader-junit loads Minecraft; use JUnit assertions, not
