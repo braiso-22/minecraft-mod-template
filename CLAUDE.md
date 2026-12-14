@@ -35,12 +35,17 @@ Minecraft mod (Fabric + NeoForge) in Kotlin, made from the template
 
 - Stonecutter: one `src/` for every Minecraft version and loader; loader-specific code
   goes inside `//? if fabric {` / `//? if neoforge {` blocks, version-specific code inside
-  `//? if >=26.x {`. Run `./gradlew "Reset active project"` before committing.
+  `//? if >=26.x {`. Run `./gradlew "Reset active project"` before committing. Stonecutter reads
+  an apostrophe inside a backticked name (``fun `can't be empty`()``) as a char literal and fails:
+  write `cannot`.
 - Domain apart from Minecraft, when the mod has rules of its own (more than registering things):
   they go in `<mod.package>.domain`, plain Kotlin with no imports of Minecraft, Mojang or the
   loaders and no Stonecutter comments, tested with plain JUnit tests. Minecraft code around it
   only translates game events into domain calls; that is where versions and loaders differ.
   `DomainRuleTest` enforces it.
+- Data generation, when the mod has it: Fabric only, once per drop, into `src/generated/<drop>/`
+  (shared by both loaders); commit the result. Enabled by a `fabric-datagen` entrypoint in
+  `fabric.mod.json`; run `./gradlew :<version>-fabric:runDatagen` after changing a provider.
 - Mod code in Kotlin; `@Mixin` classes in Java (`<mod.package>.mixin`), only forwarding to Kotlin.
 - Check a change with `./gradlew build`. On Fabric it also runs:
   - unit tests in `src/test` (fabric-loader-junit loads Minecraft; use JUnit assertions, not
