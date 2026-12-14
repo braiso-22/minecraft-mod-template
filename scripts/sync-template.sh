@@ -9,6 +9,8 @@
 #
 #   scripts/sync-template.sh                 # from GitHub
 #   scripts/sync-template.sh ../plantilla    # from a local checkout of the template
+# Read whole before running (the braces and the final exit): the script copies itself over.
+{
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -104,3 +106,5 @@ git commit --quiet -m "Sync with the template ($revision)"
 git --no-pager show --stat --format='%s' HEAD
 echo
 echo "On branch $branch. Review it, run ./gradlew build, then merge or open a pull request."
+exit
+}
